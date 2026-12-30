@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janta Discount Store | Flat 30% OFF</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); color: #1e293b; line-height: 1.5; min-height: 100vh; }
+        .top-bar { background: #dc2626; color: #fff; text-align: center; padding: 8px 15px; font-size: 0.88rem; font-weight: 700; }
+        header { background: #1e1b4b; color: #fff; padding: 16px 24px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #f59e0b; }
+        header h1 { font-size: 1.45rem; }
+        header h1 span { color: #fbbf24; }
+        .cart-btn { background: #f59e0b; color: #1e1b4b; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+        .hero { background: linear-gradient(135deg, #312e81, #1e1b4b); color: #fff; text-align: center; padding: 38px 20px; border-bottom: 4px solid #f59e0b; }
+        .hero h2 { font-size: 2rem; margin-bottom: 8px; }
+        .hero p { color: #e0e7ff; max-width: 650px; margin: 0 auto 14px; }
+        .hero-contact { display: inline-block; background: rgba(251,191,36,0.15); padding: 7px 16px; border-radius: 999px; font-size: 0.9rem; color: #fcd34d; border: 1px solid rgba(251,191,36,0.4); }
+        .search-wrap { max-width: 560px; margin: 24px auto 0; padding: 0 20px; }
+        .search-wrap input { width: 100%; padding: 12px 18px; border-radius: 999px; border: 2px solid #f59e0b; background: #fff; font-size: 1rem; outline: none; }
+        .container { max-width: 1200px; margin: 26px auto; padding: 0 20px; }
+        .section-header { text-align: center; margin-bottom: 24px; }
+        .section-title { font-size: 1.7rem; color: #1e1b4b; font-weight: 800; text-transform: uppercase; }
+        .section-line { width: 75px; height: 4px; background: #dc2626; margin: 8px auto 0; border-radius: 2px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+        .card { background: #fff; border: 1px solid #fde68a; border-radius: 14px; padding: 16px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 15px rgba(180,83,9,0.08); }
+        .card img { width: 100%; height: 210px; object-fit: contain; border-radius: 10px; background: #fff; margin-bottom: 12px; border: 1px solid #fef3c7; padding: 6px; }
+        .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: #1e1b4b; }
+        .card p { font-size: 0.85rem; color: #475569; margin-bottom: 12px; }
+        .price-box { background: #fffbeb; border-radius: 10px; padding: 9px; margin-bottom: 12px; border: 1px solid #fde68a; }
+        .asp-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .asp { color: #64748b; text-decoration: line-through; font-size: 0.92rem; font-weight: 600; }
+        .discount-badge { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 5px rgba(220,38,38,0.4); }
+        .offer-price { font-size: 1.2rem; font-weight: 800; color: #059669; }
+        .btn-group { display: flex; gap: 8px; }
+        .add-btn, .buy-now-btn { flex: 1; padding: 10px 8px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.88rem; }
+        .add-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .buy-now-btn { background: #16a34a; color: #fff; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.7); z-index: 200; justify-content: center; align-items: center; }
+        .modal-content { background: #fff; padding: 24px; border-radius: 14px; width: 92%; max-width: 450px; max-height: 88vh; overflow-y: auto; border: 2px solid #f59e0b; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+        .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.92rem; }
+        .remove-btn { color: #dc2626; background: none; border: none; cursor: pointer; font-weight: bold; }
+        .cart-total { font-size: 1.2rem; font-weight: 800; text-align: right; margin: 14px 0; }
+        .checkout-box input, .checkout-box textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+        .whatsapp-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+        .whatsapp-btn.alt { background: #128C7E; }
+        .store-info { background: #fffbeb; border-top: 2px solid #fde68a; margin-top: 50px; padding: 28px 20px; text-align: center; font-size: 0.9rem; color: #475569; }
+        footer { background: #1e1b4b; color: #cbd5e1; text-align: center; padding: 18px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">FLAT 30% OFF ON ALL PRODUCTS | WHATSAPP ORDER: 9310775107 / 8527366051</div>
+    <header>
+       <div>
+    <h1>Janta <span>Discount Store</span></h1>
+    <div style="font-size: 0.78rem; color: #fde68a; letter-spacing: 1px; font-weight: 700;">OPEN BOX</div>
+       </div>
+        <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+    </header>
+    <section class="hero">
+        <h2>Welcome to Janta Discount Store</h2>
+        <p>Genuine branded gadgets, kitchenware & daily essentials at flat 30% OFF.</p>
+        <div class="hero-contact">Order & Support: +91 9310775107 | +91 8527366051</div>
+    </section>
+    <div class="search-wrap">
+        <input type="text" id="search-input" onkeyup="renderProducts()" placeholder="Search products by name or code...">
+    </div>
+    <main class="container">
+        <div class="section-header">
+            <h2 class="section-title">New Arrivals</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="grid" id="product-grid"></div>
+    </main>
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Order - Janta Discount Store</h3>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total Payable: ₹<span id="cart-total">0</span></div>
+            <div class="checkout-box">
+                <input type="text" id="cust-name" placeholder="Your Full Name" required>
+                <textarea id="cust-address" rows="3" placeholder="Complete Delivery Address & Pincode" required></textarea>
+                <button class="whatsapp-btn" onclick="orderViaWhatsApp('919310775107')">Order on WhatsApp (9310775107)</button>
+                <button class="whatsapp-btn alt" onclick="orderViaWhatsApp('918527366051')">Order on WhatsApp (8527366051)</button>
+            </div>
+        </div>
+    </div>
+    <section class="store-info">
+        <h4>Contact Janta Discount Store</h4>
+        <p>WhatsApp / Call: +91 9310775107 | +91 8527366051 • Delhi, India</p>
+    </section>
+    <footer><p>&copy; 2026 Janta Discount Store. All rights reserved.</p></footer>
+    <script>
+        const products = [
+            { img: "jiocarsync.jpg", name: "JioCarSync Wireless CarPlay Adapter", desc: "Converts wired CarPlay & Android Auto to wireless. Metal body, Bluetooth 5.3 & 5GHz Wi-Fi.", asp: 2400 },
+            { img: "B00EDJJ7FS.jpg", name: "Philips 2100W Induction Cooktop", desc: "Fast gas-free cooking with crystal glass plate, auto-off & Indian menus.", asp: 3247 },
+            { img: "B0FN7ZGQRM.jpg", name: "Solara Cold Press Slow Juicer", desc: "Slow masticating juicer with whole-fruit cutting & pulp control.", asp: 7999 },
+            { img: "B00S9BSJC8.jpg", name: "Philips 500W Centrifugal Juicer", desc: "1.5L capacity juicer with wide feeding tube & QuickClean design.", asp: 6770 },
+            { img: "B097RJ867P.jpg", name: "Philips Digital Airfryer HD9252/90 (4.1L)", desc: "Touch panel air fryer with RapidAir technology & 7 pre-set menus.", asp: 6999 },
+            { img: "B078V8R9BS.jpg", name: "Butterfly EKN 1.5L Electric Kettle", desc: "1500W stainless steel kettle with auto shut-off & dry boil protection.", asp: 659 },
+            { img: "B0CQK47SS6.jpg", name: "Clazkit Large Steel Chopping Board", desc: "Durable non-slip matte stainless steel kitchen cutting board.", asp: 259 },
+            { img: "B0CG6G6HCB.jpg", name: "Clazkit Steel Chopping Board (31.8x21cm)", desc: "Heavy-duty rustproof stainless steel board for vegetables & kneading.", asp: 219 },
+            { img: "B0CXJHJ6FX.jpg", name: "Darkpyro Large Steel Chopping Board", desc: "Countertop 40x32cm stainless steel cutting board for fruits & veggies.", asp: 429 },
+            { img: "B0CJTKBMK7.jpg", name: "Amazon Basics 1.2L Multipurpose Kettle", desc: "Stainless steel kettle with auto shut-off for water, tea, coffee & eggs.", asp: 931 },
+            { img: "B0F6V8QHWH.jpg", name: "Amazon Basics 1.2L Multi-Kettle Steamer", desc: "600W steamer kettle with egg tray, idli tray & overheat protection.", asp: 1105 },
+            { img: "MG7715-65.jpg", name: "Philips All-in-One Trimmer MG7715/65", desc: "13-in-1 face, hair & body trimmer with DualCut blades & 120 min runtime.", asp: 3068 },
+            { img: "B00E96GRDK.jpg", name: "Borosil Vision Classic Glass Tea Cup Set (6 Pcs)", desc: "190ml scratch-resistant borosilicate glass mugs, microwave & dishwasher safe.", asp: 616 },
+            { img: "B08W59V3R6.jpg", name: "Inalsa Air Fryer & OTG Accessory Kit (27 Pcs)", desc: "Complete baking & grilling set with cake barrel, pizza pan, skewers & liners.", asp: 2182 },
+            { img: "B0944169JX.jpg", name: "Philips Citrus Press Juicer HR2788/00", desc: "Compact 0.5L citrus juicer with auto-reverse cone for maximum juice extraction.", asp: 1495 },
+            { img: "B0CFLQVKR3.jpg", name: "Inalsa Multi Chop PC Electric Chopper (1.5L)", desc: "400W motor with unbreakable bowl, stainless steel blades & whisking attachment.", asp: 1700 },
+            { img: "B0C3XNCTDX.jpg", name: "Bajaj Pygmy Go 178mm Rechargeable Mini Fan", desc: "Portable USB-rechargeable table fan with 3 speeds, LED light & 4-hour backup.", asp: 1399 },
+            { img: "B0C7CQ6WXP.jpg", name: "Philips HD9373/00 1.5L Electric Kettle", desc: "1500W kettle with 25% thicker SS304 body, wide mouth & triple auto cut-off.", asp: 2134 },
+            { img: "B0C5HTXKKN.jpg", name: "Bergner TriPro Triply Deep Kadai (22cm / 2.3L)", desc: "Tri-ply stainless steel kadhai with lid, stay-cool handles & induction base.", asp: 2119 },
+            { img: "B0DJYJSBHR.jpg", name: "Bergner Dahlia 3-Pc Non-Stick Cookware Set", desc: "24cm kadai with glass lid & 24cm frypan, 3-layer non-stick & induction ready.", asp: 2000 },
+            { img: "B0CLPB7CTY.jpg", name: "Solara Pre-Seasoned Cast Iron Tawa (12 Inch)", desc: "30cm heavy-duty cast iron roti & dosa tawa, gas and induction compatible.", asp: 1299 },
+            { img: "B01MSAR9DS.jpg", name: "Pigeon 1.5L Stainless Steel Electric Kettle", desc: "1500W cordless hot water kettle with auto shut-off & ergonomic handle.", asp: 650 },
+            { img: "B08TTRVWKY.jpg", name: "Milton Smart Electric Egg Boiler (7 Eggs)", desc: "360W stainless steel egg steamer with 3 boiling modes & automatic cut-off.", asp: 999 },
+            { img: "B0C661RGKD.jpg", name: "Butterfly Matchless 1.2L Multi Kettle", desc: "600W stainless steel multi-kettle with egg rack for tea, noodles, soup & boiling.", asp: 1295 },
+            { img: "B0C6MQ6Y76.jpg", name: "Pigeon Cold Press Slow Juicer (150W)", desc: "Low-heat masticating juicer for high-nutrient fruit and vegetable extraction.", asp: 5037 },
+            { img: "B0D1G8N9SH.jpg", name: "Cello Super Club Ultra 750W Waffle Maker", desc: "Non-stick waffle maker with auto temperature control & cool-touch body.", asp: 1573 },
+            { img: "B0GL8GPQN4.jpg", name: "Apex Non-Stick Gas Sandwich Toaster", desc: "Flame-based non-stick handheld sandwich maker for quick, even toasting.", asp: 689 },
+            { img: "B08L5X32JP.jpg", name: "Prestige PGMFB 800-Watt Grill Sandwich Toaster", desc: "Fixed grill plates with non-stick coating, power indicators & heat-resistant body.", asp: 950 },
+            { img: "B0DT4DQV7K.jpg", name: "Lifelong LLSM120G 750W Sandwich Maker", desc: "Non-stick coated toast plates with auto cut-off & compact upright storage.", asp: 800 },
+            { img: "B0D9QM2VJD.jpg", name: "AGARO Regency Air Fryer (12L / 1800W)", desc: "Digital family air fryer with 10 presets, rotisserie & transparent viewing window.", asp: 2400 },
+            { img: "B09MJ3FL43.jpg", name: "Wonderchef Nutri-Blend Mixer Grinder (400W)", desc: "Compact blender & grinder with 2 unbreakable jars & stainless steel blades.", asp: 1998 },
+            { img: "B096VXPTRK.jpg", name: "Pigeon Amaze Plus Electric Kettle (1.5L)", desc: "1500W stainless steel cordless kettle with auto shut-off & cool-touch handle.", asp: 1557 },
+            { img: "B094XSDC41.jpg", name: "Bajaj Majesty DX-6 1000W Dry Iron", desc: "Non-stick coated soleplate with thermal fuse & 360-degree swivel cord.", asp: 1500 },
+            { img: "B00TGXJBNE.jpg", name: "Philips GC1905 1440-Watt Steam Iron", desc: "Spray & continuous steam iron with Linished soleplate & fast heat-up.", asp: 1273 },
+            { img: "B07JKXSJMX.jpg", name: "Oral-B Vitality Rechargeable Electric Toothbrush", desc: "2D rotating toothbrush with Daily & Sensitive modes, 2-min timer & IPX7 waterproof body.", asp: 1500 },
+            { img: "B0F7X6WVCJ.jpg", name: "Havells 1000W Foldable Hair Dryer (HD1835)", desc: "Compact hair dryer with 2 heat settings, Heat Balance technology & concentrator nozzle.", asp: 800 },
+            { img: "B071WRNFRY.jpg", name: "Havells HS4101 Ceramic Hair Straightener", desc: "Fast 45-second heat-up straightener with ceramic-coated plates for all hair types.", asp: 998 },
+            { img: "B00TO7JUFG.jpg", name: "Product B00TO7JUFG", desc: "Genuine branded product at flat 30% discount.", asp: 1311 },
+            { img: "B0D7ZHKZD3.jpg", name: "Product B0D7ZHKZD3", desc: "Genuine branded product at flat 30% discount.", asp: 1200 },
+            { img: "B0C1RZ98MM.jpg", name: "Product B0C1RZ98MM", desc: "Genuine branded product at flat 30% discount.", asp: 468 },
+            { img: "B01M0GLQ4L.jpg", name: "Product B01M0GLQ4L", desc: "Genuine branded product at flat 30% discount.", asp: 389 },
+            { img: "B0F1YGM9YY.jpg", name: "Product B0F1YGM9YY", desc: "Genuine branded product at flat 30% discount.", asp: 950 },
+            { img: "B091T1BXWB.jpg", name: "AGARO Ultra Cordless Oral Irrigator / Water Flosser", desc: "Rechargeable IPX7 waterproof dental flosser with 4 cleaning modes, 200ml tank & 2 nozzles.", asp: 1500 },
+            { img: "B08TM71L54.jpg", name: "Philips Handheld Garment Steamer STH3000/20 (1000W)", desc: "Compact & foldable vertical clothes steamer with quick heat-up, 20g/min steam & Reno Blue finish.", asp: 3300 },
+            { img: "B0DDPVB5JS.jpg", name: "Product B0DDPVB5JS", desc: "Genuine branded product at flat 30% discount.", asp: 754 },
+            { img: "B0G1MTWRL5.jpg", name: "Product B0G1MTWRL5", desc: "Genuine branded product at flat 30% discount.", asp: 533 },
+            { img: "B0843YHKKB.jpg", name: "Product B0843YHKKB", desc: "Genuine branded product at flat 30% discount.", asp: 2200 },
+            { img: "B0B4PTLTLD.jpg", name: "Product B0B4PTLTLD", desc: "Genuine branded product at flat 30% discount.", asp: 990 },
+            { img: "B01C8P29T4.jpg", name: "Product B01C8P29T4", desc: "Genuine branded product at flat 30% discount.", asp: 700 },
+            { img: "B01MY839VW.jpg", name: "Product B01MY839VW", desc: "Genuine branded product at flat 30% discount.", asp: 629 },
+            { img: "B01EY310UM.jpg", name: "Philips GC181/80 Heavyweight Dry Iron (1000W)", desc: "Stainless steel heavyweight dry iron with black non-stick soleplate, ergonomic grip & 2-year warranty.", asp: 1350 },
+            { img: "B00PFG3U8S.jpg", name: "Havells Ventil Air DX 150mm Exhaust Fan (Black)", desc: "Rust-proof body exhaust fan with dust protection shutters for kitchen, bathroom & office.", asp: 1490 },
+            { img: "B00KIDSU8S.jpg", name: "Havells Ventil Air DX 200mm Exhaust Fan (White)", desc: "High-suction 200mm wall-mount exhaust fan with dust shutters & 2-year Havells warranty.", asp: 1376 },
+            { img: "B01N0NE1PD.jpg", name: "RR Signature Vento Deluxe 150mm Exhaust Fan", desc: "250 CMH high-air-delivery exhaust fan with rust-proof body, dust shutters & 3-year warranty.", asp: 950 },
+            { img: "B08FDZ99HM.jpg", name: "Product B08FDZ99HM", desc: "Genuine branded product at flat 30% discount.", asp: 1450 },
+            { img: "B01NCIERHX.jpg", name: "Product B01NCIERHX", desc: "Genuine branded product at flat 30% discount.", asp: 1050 },
+            { img: "B07NYZ8YP8.jpg", name: "Product B07NYZ8YP8", desc: "Genuine branded product at flat 30% discount.", asp: 2089 },
+            { img: "B091FHNMRW.jpg", name: "Product B091FHNMRW", desc: "Genuine branded product at flat 30% discount.", asp: 1890 },
+            { img: "B01BWIDFBY.jpg", name: "Product B01BWIDFBY", desc: "Genuine branded product at flat 30% discount.", asp: 7114 }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            products.forEach(p => {
+                if (!p.name.toLowerCase().includes(query) && !p.img.toLowerCase().includes(query)) return;
+                const offer = Math.round(p.asp * 0.70);
+                const safeName = p.name.replace(/'/g, "\\'");
+                grid.innerHTML += `
+                    <div class="card">
+                        <div>
+                            <img src="${p.img}" alt="${p.name}">
+                            <h3>${p.name}</h3>
+                            <p>${p.desc}</p>
+                        </div>
+                        <div>
+                            <div class="price-box">
+                                <div class="asp-row">
+                                    <span class="asp">ASP ₹${p.asp.toLocaleString('en-IN')}</span>
+                                    <span class="discount-badge">30% OFF</span>
+                                </div>
+                                <div class="offer-price">Offer Price: ₹${offer.toLocaleString('en-IN')}</div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="add-btn" onclick="addToCart('${safeName}', ${offer})">+ Add to Cart</button>
+                                <button class="buy-now-btn" onclick="buySingleItem('${safeName}', ${offer})">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            alert(name + " added to cart!");
+        }
+
+        function buySingleItem(name, price) {
+            cart = [{ name, price }];
+            openCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const itemsDiv = document.getElementById('cart-items');
+            itemsDiv.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                itemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name} - <strong>₹${item.price.toLocaleString('en-IN')}</strong></span>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                    </div>`;
+            });
+
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="color:#777;">Your cart is empty.</p>';
+            }
+            document.getElementById('cart-total').innerText = total.toLocaleString('en-IN');
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function orderViaWhatsApp(phone) {
+            if (cart.length === 0) { alert("Your cart is empty!"); return; }
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            if (!name || !address) { alert("Please enter your Name and Delivery Address."); return; }
+
+            let msg = `*New Order - Janta Discount Store*%0A*Customer:* ${name}%0A%0A*Items:*%0A`;
+            let total = 0;
+            cart.forEach(i => {
+                msg += `• ${i.name} - ₹${i.price}%0A`;
+                total += i.price;
+            });
+            msg += `%0A*Total Offer Amount:* ₹${total}%0A*Address:* ${address}`;
+
+            const slash = String.fromCharCode(47);
+window.open("https:" + slash + slash + "wa.me" + slash + phone + "?text=" + msg, '_blank');
+        }
+
+        renderProducts();
+    </script>
+</body>
